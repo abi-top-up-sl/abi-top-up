@@ -31,3 +31,74 @@ function recharge(){var a=document.getElementById('reAmt').value.trim();if(!a){a
 function shareApp(){var link=window.location.href;window.open('https://wa.me/?text='+encodeURIComponent('ABI TOP UP Check pannu da! '+link));}
 renderOrders();renderRecharge();
 </script></body></html>
+<script>
+// ABI TOP UP - NEW PRICE UPDATE - Keela add pannathu
+// Pazhaya price-a auto-va maathidum + Puthu product-a add pannidum
+
+// 1. Pazhaya price-a maathu - Page load aana odane
+window.addEventListener('load', function(){
+  // Diamonds price update
+  var priceMap = {
+    '25 Diamonds': 'LKR 120',
+    '100 Diamonds': 'LKR 350',
+    '310 Diamonds': 'LKR 1000',
+    '520 Diamonds': 'LKR 1700',
+    '1060 Diamonds': 'LKR 3300',
+    '2180 Diamonds': 'LKR 6500',
+    'Weekly Lite': 'LKR 150',
+    'Weekly Membership': 'LKR 580',
+    'Monthly Membership': 'LKR 2898'
+  };
+  // Ellam htg-row-a thedu - price-a maathu
+  var rows = document.querySelectorAll('.htg-row');
+  rows.forEach(function(r){
+    var txt = r.innerText;
+    for(var k in priceMap){
+      if(txt.includes(k)){
+        var sp = r.querySelector('span:last-child');
+        if(sp) sp.innerText = priceMap[k];
+        // onclick price-um maathu
+        var oldOn = r.getAttribute('onclick');
+        if(oldOn){
+          var newPrice = priceMap[k].replace('LKR ','');
+          var newOn = oldOn.replace(/- \d+/, '- '+newPrice);
+          r.setAttribute('onclick', newOn);
+        }
+      }
+    }
+  });
+
+  // 2. Puthu Product-a add pannu - Diamonds + Level Up - Topup card la keela
+  var topupCard = document.querySelector('#topup .card:last-child');
+  if(topupCard && !document.getElementById('newProducts')){
+    var div = document.createElement('div');
+    div.id = 'newProducts';
+    div.innerHTML = `
+      <div class="sec-title" style="background:#1a2bff;color:#fff;padding:10px 14px;border-radius:10px;margin:14px 0 8px;font-weight:bold">💎 Diamonds List - NEW</div>
+      <div class="htg-row" onclick="sel2(this,'5600 Diamonds - 15750')"><div><b>💎 5600 Diamonds</b><br><span class="small">Mega Pack</span></div><span>LKR 15750</span></div>
+      <div class="htg-row" onclick="sel2(this,'11500 Diamonds - 33000')"><div><b>💎 11500 Diamonds</b><br><span class="small">Ultimate Pack 🔥</span></div><span>LKR 33000</span></div>
+      <div class="sec-title" style="background:#1a2bff;color:#fff;padding:10px 14px;border-radius:10px;margin:14px 0 8px;font-weight:bold">⭐ Level Up Pass - NEW</div>
+      <div class="htg-row" onclick="sel2(this,'Level Up LVL 6 - 120')"><div><b>⭐ LVL 6</b></div><span>LKR 120</span></div>
+      <div class="htg-row" onclick="sel2(this,'Level Up LVL 10 - 250')"><div><b>⭐ LVL 10</b></div><span>LKR 250</span></div>
+      <div class="htg-row" onclick="sel2(this,'Level Up LVL 15 - 250')"><div><b>⭐ LVL 15</b></div><span>LKR 250</span></div>
+      <div class="htg-row" onclick="sel2(this,'Level Up LVL 20 - 250')"><div><b>⭐ LVL 20</b></div><span>LKR 250</span></div>
+      <div class="htg-row" onclick="sel2(this,'Level Up LVL 25 - 250')"><div><b>⭐ LVL 25</b></div><span>LKR 250</span></div>
+      <div class="htg-row" onclick="sel2(this,'Level Up LVL 30 - 370')"><div><b>⭐ LVL 30</b></div><span>LKR 370</span></div>
+      <div class="htg-row" onclick="sel2(this,'Level Up TOTAL - 1600')"><div><b>⭐ TOTAL - LVL 6 to 30</b><br><span class="small">Full Pack - Save Money!</span></div><span>LKR 1600</span></div>
+    `;
+    topupCard.appendChild(div);
+  }
+
+  // 3. Bank Details update - BOC 85758451 - HARRY
+  var bankCards = document.querySelectorAll('.bank-card');
+  bankCards.forEach(function(b){
+    b.innerHTML = '<h3>Bank of Ceylon (BOC)</h3><p>Account Name: <b>HARRY</b></p><p>Branch: BOC</p><div class="acc-row"><b>85758451</b><button class="copybtn" onclick="copyTxt(\'85758451\')">Copy</button></div>';
+  });
+
+  // 4. EzCash Time add pannu - EzCash box la
+  var ezBox = document.getElementById('ezBox');
+  if(ezBox && !ezBox.innerHTML.includes('7.00 AM')){
+    ezBox.innerHTML = '<b>EzCash Payment</b><p>Send to: <b>0766006846</b> <button class="copybtn" onclick="copyEz()">Copy</button></p><p class="small">⏰ Store Time: 7.00 AM - 10.30 PM</p>' + ezBox.innerHTML.replace(/<b>EzCash Payment<\/b>.*?<\/p>/, '');
+  }
+});
+      </script>
