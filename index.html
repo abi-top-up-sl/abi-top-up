@@ -32,6 +32,48 @@ function shareApp(){var link=window.location.href;window.open('https://wa.me/?te
 renderOrders();renderRecharge();
 </script></body></html>
 <script>
+  <script>
+// FIX - Illatha 3 page-a CREATE pannu - Ithu illana onnum work aagathu!
+(function(){
+  // ff, lvpass, offer - illana create pannu
+  var pages = ['ff','lvpass','offer'];
+  pages.forEach(function(id){
+    if(!document.getElementById(id)){
+      var d = document.createElement('div');
+      d.id = id;
+      d.className = 'page';
+      // Nav-kku munnadi podu - Buybar-kku munnadi
+      var nav = document.querySelector('.nav');
+      if(nav) document.body.insertBefore(d, nav);
+      else document.body.appendChild(d);
+      console.log('Created page: ' + id);
+    }
+  });
+
+  // show() function-a fix pannu - page illana error varakoodathu
+  var oldShow = window.show;
+  window.show = function(id){
+    var all = document.getElementsByClassName('page');
+    for(var i=0;i<all.length;i++){ all[i].classList.remove('on'); }
+    var target = document.getElementById(id);
+    if(!target){ alert('Page illa da! Refresh pannu! - ' + id); return; }
+    target.classList.add('on');
+    var navs = document.querySelectorAll('.nav span');
+    for(var j=0;j<navs.length;j++){ navs[j].classList.remove('on'); }
+    var n = document.getElementById('n-'+id);
+    if(n) n.classList.add('on');
+    // FF / LV / Offer ku nav highlight vendaam - avanga shop la irunthu varuvanga
+    window.scrollTo(0,0);
+    // Buybar-a hide pannu - vera page ku pona
+    var bb = document.getElementById('buybar');
+    if(bb && (id==='ff' || id==='lvpass' || id==='offer' || id==='home' || id==='shop')){ 
+      // FF la Buybar-a kaatu vendaam - avanga thani Buybar irukku
+      if(id==='ff' || id==='lvpass' || id==='offer') bb.style.display='none';
+    }
+  };
+  console.log('FIX DONE - 3 page created!');
+})();
+</script>
 // ================= ABI TOP UP - FULL FINAL - ORUYE CODE - KEELA ADD PANNU =================
 window.addEventListener('load', function(){
 
