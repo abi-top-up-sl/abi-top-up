@@ -197,8 +197,7 @@ function doSignup(){ var ph=document.getElementById('loginPhone').value.trim(); 
 function doLogout(){localStorage.removeItem('abi_user');document.getElementById('loginBox').style.display='block';document.getElementById('profileInfo').style.display='none';alert('Logout aayiduchu da!');}
 renderOrders();renderRecharge();
 var savedUser=localStorage.getItem('abi_user');if(savedUser){var u=JSON.parse(savedUser);document.getElementById('loginBox').style.display='none';document.getElementById('profileInfo').style.display='block';document.getElementById('profName').innerText='Welcome, '+u.phone;document.getElementById('profPhone').innerText=u.phone;}
-</script></body></html>
-<style>
+</script><style>
 /* HTG MAATHIRI IMAGE FIX - Photo illa na kooda Card azhaga theriyum */
 .prod, .offer-card { overflow:hidden; }
 .prod img, .offer-card img { display:none !important; }
@@ -238,4 +237,4 @@ window.addEventListener('load', function(){
   });
   console.log('HTG Image Fix Done - 1,2,3');
 });
-</script>
+</script></body></html>
