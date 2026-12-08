@@ -198,3 +198,44 @@ function doLogout(){localStorage.removeItem('abi_user');document.getElementById(
 renderOrders();renderRecharge();
 var savedUser=localStorage.getItem('abi_user');if(savedUser){var u=JSON.parse(savedUser);document.getElementById('loginBox').style.display='none';document.getElementById('profileInfo').style.display='block';document.getElementById('profName').innerText='Welcome, '+u.phone;document.getElementById('profPhone').innerText=u.phone;}
 </script></body></html>
+<style>
+/* HTG MAATHIRI IMAGE FIX - Photo illa na kooda Card azhaga theriyum */
+.prod, .offer-card { overflow:hidden; }
+.prod img, .offer-card img { display:none !important; }
+.prod::before, .offer-card::before { content:"💎"; font-size:50px; display:block; background:linear-gradient(135deg,#a855f7,#ff6b00); padding:20px 0; border-radius:10px; margin-bottom:8px; }
+/* Membership-ku vera colour */
+.prod:nth-child(1)::before{ content:"🎫"; }
+.prod:nth-child(2)::before{ content:"🎫"; }
+.prod:nth-child(3)::before{ content:"🎫"; }
+#lvpass .htg-row::before { content:"⭐"; font-size:40px; display:block; text-align:center; background:linear-gradient(135deg,#ff6b00,#ffcc00); padding:15px 0; border-radius:10px; margin-bottom:8px; }
+#lvpass .htg-row img { display:none !important; }
+#offer .offer-card::before { content:"🔥 💎"; font-size:40px; }
+</style>
+<script>
+// IMAGE-A HTG MAATHIRI MAATHU - 1,2,3 ELLAM
+window.addEventListener('load', function(){
+  // 1. FF - Diamonds / Membership / VIP - Image-a HTG maathiri Diamond photo-ku maathu
+  var ffImgs = document.querySelectorAll('#ff .prod img');
+  ffImgs.forEach(function(img, i){
+    // HTG maathiri Free Fire Diamond image
+    img.src = 'https://images.unsplash.com/photo-1614294148960-9aa740632a87?w=400';
+    img.style.display = 'block';
+    img.onerror = function(){ this.style.display='none'; };
+  });
+  // 2. LV Pass - Image-a Level Up photo-ku maathu
+  var lvImgs = document.querySelectorAll('#lvpass .htg-row img');
+  lvImgs.forEach(function(img){
+    img.src = 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=400';
+    img.style.display = 'block';
+    img.onerror = function(){ this.style.display='none'; };
+  });
+  // 3. Offer - Image-a Diamond photo-ku maathu
+  var ofImgs = document.querySelectorAll('#offer .offer-card img');
+  ofImgs.forEach(function(img){
+    img.src = 'https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400';
+    img.style.display = 'block';
+    img.onerror = function(){ this.style.display='none'; };
+  });
+  console.log('HTG Image Fix Done - 1,2,3');
+});
+</script>
