@@ -1,240 +1,380 @@
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>ABI TOP UP</title><style>*{margin:0;font-family:Arial;box-sizing:border-box}body{background:#f2f4f7;padding-bottom:90px} .top{display:flex;justify-content:space-between;padding:14px;background:#fff}.top b{font-size:22px}.wallet{background:#e8f5ee;color:#0a8a4a;padding:7px 13px;border-radius:20px;font-weight:bold}.hero{margin:12px;background:#111;color:#fff;padding:22px;border-radius:18px;text-align:center}.hero button{background:#fff;border:0;padding:10px 22px;border-radius:20px;font-weight:bold;margin-top:10px}.card{background:#fff;margin:10px;padding:15px;border-radius:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.game{background:#fff;border-radius:15px;overflow:hidden;text-align:center;padding-bottom:10px}.game img{width:100%;height:110px;object-fit:cover}.btn{background:#0a8a4a;color:#fff;border:0;padding:14px;width:100%;border-radius:25px;font-weight:bold}.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee;z-index:99}.nav span{text-align:center;font-size:12px;color:#888}.nav .on{color:#0a8a4a;font-weight:bold}.page{display:none}.page.on{display:block}.prod{background:#fff;border:2px solid #eee;border-radius:15px;padding:10px;text-align:center}.prod.sel{border-color:#0a8a4a;background:#e8f5ee}.prod img{width:100%;height:90px;object-fit:cover;border-radius:10px}input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}.pay div{background:#fff;padding:14px;border-radius:12px;border:2px solid #eee}.pay div.sel{border-color:#0a8a4a;background:#111;color:#fff}.paybox{background:#fff;border:1px solid #eee;padding:12px;border-radius:12px;margin-top:10px}.copybtn{background:#fff;color:#0066cc;border:1.5px solid #0066cc;padding:7px 16px;border-radius:20px;font-weight:bold}.bank-card{background:#fff;border:1px solid #eee;border-radius:15px;padding:15px;margin:10px 0}.bank-card h3{color:#0066cc}.acc-row{display:flex;justify-content:space-between;background:#fafafa;padding:10px;border-radius:10px;margin-top:10px}.info-box{background:#d9f2f7;padding:12px;border-radius:10px;font-size:13px;margin:10px 0}.wabtn{background:#0a8a4a;color:#fff;border:0;padding:14px;width:100%;border-radius:25px;font-weight:bold;margin-top:10px}.qtybox{display:flex;justify-content:center;gap:10px}.qtybox button{background:#111;color:#fff;border:0;width:45px;height:40px;font-size:22px;border-radius:15px}.qtybox input{width:80px;text-align:center}.uidrow{display:flex}.uidrow input{border-radius:10px 0 0 10px}.uidrow button{background:#111;color:#fff;border:0;padding:12px;border-radius:0 10px 10px 0}.buybar{position:fixed;bottom:55px;left:0;right:0;background:#fff;display:flex;justify-content:space-between;padding:10px;border-top:1px solid #ddd}.buybar button{background:#0a8a4a;color:#fff;border:0;padding:12px 20px;border-radius:20px}.playercard{background:#e8ffe8;border:2px solid #25D366;padding:12px;border-radius:12px;margin-top:10px}.hist-item{background:#f9f5ff;padding:10px;border-radius:10px;margin:6px 0;border-left:4px solid #0a8a4a}.small{font-size:12px;color:#666}.wa-float{position:fixed;right:15px;bottom:70px;width:55px;height:55px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none}</style></head><body>
-<div class="top"><b>ABI TOP UP</b><div class="wallet">LKR 0.00</div></div>
-<div id="home" class="page on"><div class="hero"><h1>WELCOME TO ABI TOP UP</h1><p>Instant Top-ups • Best Rates</p><button onclick="show('shop')">Go to Shop →</button></div><div class="card" style="text-align:center"><b>My Balance</b><h2>LKR 0.00</h2><br><button class="btn" onclick="show('recharge')">Recharge Balance</button></div><div class="card"><b>HOT Free Fire UID Top-Up</b><p>Best rates in SL.</p><a href="#" onclick="show('shop')">Read Guide</a></div><div class="card" onclick="show('shop')"><b>BONUS OFFER</b><p>150 to 8400 Diamonds - Click</p></div><div class="card" onclick="show('shop')"><b>Level Up Pass</b><p>Get up to 1400x Diamonds! Click</p></div><div class="card" style="text-align:center"><button class="btn" onclick="shareApp()">Share App Link</button></div></div>
-<div id="shop" class="page"><div class="hero"><h1>SHOP</h1><p>Choose your game</p></div><div class="grid"><div class="game" onclick="openGame('FREE FIRE Sri Lanka')"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400"><b>FREE FIRE Sri Lanka</b><br>FROM LKR 125</div><div class="game" onclick="openGame('FREE FIRE BONUS 2026')"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400"><b>FREE FIRE BONUS 2026</b><br>FROM LKR 439.50</div><div class="game" onclick="openGame('FREE FIRE Singapore')"><img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=400"><b>FREE FIRE Singapore</b><br>FROM LKR 200</div><div class="game" onclick="openGame('Level Up Pass 30')"><img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=400"><b>Level Up Pass 30</b><br>FROM LKR 90</div></div></div>
-<div id="topup" class="page"><div class="card"><b>In-Game Player ID</b><div class="uidrow"><input id="uid" placeholder="Enter UID - Eg: 123456789"><button onclick="loginUid()">Login UID</button></div><div id="playerBox"></div></div><div class="card"><b>Select Quantity</b><div class="qtybox"><button onclick="chgQty(-1)">-</button><input id="qty" value="1" readonly><button onclick="chgQty(1)">+</button></div></div><div class="card"><b>Top-up Amount</b><div class="grid"><div class="prod" onclick="sel2(this,'Weekly - 575')"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400"><b>Weekly</b><p>LKR 575</p></div><div class="prod" onclick="sel2(this,'Monthly - 2800')"><img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=400"><b>Monthly</b><p>LKR 2800</p></div><div class="prod" onclick="sel2(this,'Weekly Lite - 125')"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400"><b>Weekly Lite</b><p>LKR 125</p></div><div class="prod" onclick="sel2(this,'25 Diamonds - 125')"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400"><b>25 Diamonds</b><p>LKR 125</p></div><div class="prod" onclick="sel2(this,'100 Diamonds - 350')"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400"><b>100 Diamonds</b><p>LKR 350</p></div><div class="prod" onclick="sel2(this,'310 Diamonds - 1000')"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400"><b>310 Diamonds</b><p>LKR 1000</p></div><div class="prod" onclick="sel2(this,'520 Diamonds - 1700')"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400"><b>520 Diamonds</b><p>LKR 1700</p></div><div class="prod" onclick="sel2(this,'1060 Diamonds - 3300')"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400"><b>1060 Diamonds</b><p>LKR 3300</p></div></div></div></div>
-<div id="recharge" class="page"><div class="card"><label>Enter Amount</label><input id="reAmt" placeholder="1000" inputmode="numeric"><h3>Select Payment Method</h3><div class="pay"><div onclick="selectPay('Redeem')">Redeem Code</div><div onclick="selectPay('Visa')">Visa Pay</div><div onclick="selectPay('LankaQR')">Lanka QR</div><div id="payBank" onclick="selectPay('Bank')">Bank Transfer</div><div onclick="selectPay('WhatsApp')">WhatsApp</div><div id="payEz" onclick="selectPay('EzCash')">EZ Cash</div></div><div id="bankBox" class="paybox" style="display:none"><b>Bank Transfer Details</b><div class="info-box">Transfer and send receipt via WhatsApp. Please wait until reply.</div><div class="bank-card"><h3>Bank of Ceylon (BOC)</h3><p>Account Name: UN PER INGA</p><p>Branch: UN BRANCH INGA</p><div class="acc-row"><b>UN ACCOUNT NO</b><button class="copybtn" onclick="copyTxt('UN ACCOUNT NO')">Copy</button></div></div><label>Enter Reference Number</label><input id="bankRN" placeholder="Enter Bank Reference"><button class="wabtn" onclick="sendBankProof()">Send Proof on WhatsApp</button></div><div id="ezBox" class="paybox" style="display:none"><b>EzCash Payment</b><p>Send to: <b>0766006846</b> <button class="copybtn" onclick="copyEz()">Copy</button></p><label>Your EzCash Number</label><input id="myEz" placeholder="077xxxxxxx" maxlength="10"><label>RN Number</label><input id="rnNum" value="2026" maxlength="14" oninput="fixRN(this)"><p class="small" id="rnCount">Ippo: 4 / 14</p></div><div id="otherBox" class="paybox" style="display:none"><b id="otherTitle">Payment</b></div><br><button class="btn" onclick="recharge()">Process to Pay - WhatsApp ku pogum</button></div><div class="card"><h3>Recharge History</h3><div id="rechargeList"><p>Innum recharge illa</p></div></div></div>
-<div id="history" class="page"><div class="card"><h3>Order History</h3><div id="orderList"><p>Innum order illa</p></div></div></div>
-<div id="profile" class="page"><div class="card" style="text-align:center"><h2>Abisanth</h2><p>Bronze VIP</p><br><p>Points: 0 | Wallet: 0.00 LKR</p><p>WhatsApp: 0702989117<br>EzCash: 0766006846</p></div><div class="card"><p>My Orders</p><p>About Us</p><p>FAQ</p><p>Contact: 0702989117</p></div></div>
-<div class="buybar" id="buybar" style="display:none"><span><span id="selText">No Product</span> <b id="selPrice">LKR 0</b></span><button onclick="buy()">Buy Now</button></div>
-<a class="wa-float" href="https://wa.me/94702989117">💬</a>
-<div class="nav"><span id="n-home" class="on" onclick="show('home')">home</span><span id="n-shop" onclick="show('shop')">shop</span><span id="n-recharge" onclick="show('recharge')">recharge</span><span id="n-history" onclick="show('history')">history</span><span id="n-profile" onclick="show('profile')">profile</span></div>
-<script>
-var cur="";var curPrice=0;var curPlayer="";var payMethod="";
-function show(id){var all=document.getElementsByClassName('page');for(var i=0;i<all.length;i++){all[i].classList.remove('on');}document.getElementById(id).classList.add('on');var nav=document.querySelectorAll('.nav span');for(var j=0;j<nav.length;j++){nav[j].classList.remove('on');}var n=document.getElementById('n-'+id);if(n){n.classList.add('on');}window.scrollTo(0,0);}
-function openGame(n){show('topup');}
-function chgQty(d){var q=document.getElementById('qty');var v=parseInt(q.value)+d;if(v<1)v=1;if(v>5)v=5;q.value=v;updatePrice();}
-function loginUid(){var uid=document.getElementById('uid').value.trim();if(!uid){alert('UID podu da!');return;}curPlayer='Player_'+uid.slice(-4);document.getElementById('playerBox').innerHTML='<div class="playercard"><b>UID Verified!</b><br><b>'+curPlayer+'</b><br>UID: '+uid+'</div>';}
-function sel2(el,txt){var all=document.querySelectorAll('.prod');for(var i=0;i<all.length;i++){all[i].classList.remove('sel');}el.classList.add('sel');cur=txt;curPrice=parseInt(txt.split('-')[1]);updatePrice();document.getElementById('buybar').style.display='flex';}
-function updatePrice(){var q=parseInt(document.getElementById('qty').value||1);var total=curPrice*q;document.getElementById('selText').innerText=cur+' x'+q;document.getElementById('selPrice').innerText='LKR '+total;}
-function buy(){var uid=document.getElementById('uid').value;if(!uid){alert('UID podu da!');return;}if(!cur){alert('Product select pannu da!');return;}var q=document.getElementById('qty').value;var total=curPrice*q;var msg='Hi ABI TOP UP! Order: '+cur+' | UID: '+uid+' | Player: '+curPlayer+' | Qty: '+q+' | Total: LKR '+total;window.open('https://wa.me/94702989117?text='+encodeURIComponent(msg));var orders=JSON.parse(localStorage.getItem('abi_orders')||'[]');orders.unshift({uid:uid,player:curPlayer,product:cur+' x'+q,price:total,date:new Date().toLocaleString()});localStorage.setItem('abi_orders',JSON.stringify(orders));show('history');renderOrders();}
-function renderOrders(){var orders=JSON.parse(localStorage.getItem('abi_orders')||'[]');var h=document.getElementById('orderList');if(!h)return;if(orders.length==0){h.innerHTML='<p>Innum order illa</p>';return;}h.innerHTML=orders.map(function(o){return '<p>'+o.product+' - LKR '+o.price+'<br>UID: '+o.uid+'<br>'+o.date+'</p><hr>';}).join('');}
-function selectPay(m){payMethod=m;var all=document.querySelectorAll('.pay div');for(var i=0;i<all.length;i++){all[i].classList.remove('sel');}if(m==='Bank')document.getElementById('payBank').classList.add('sel');if(m==='EzCash')document.getElementById('payEz').classList.add('sel');document.getElementById('bankBox').style.display=m==='Bank'?'block':'none';document.getElementById('ezBox').style.display=m==='EzCash'?'block':'none';document.getElementById('otherBox').style.display=(m!=='Bank'&&m!=='EzCash')?'block':'none';if(m!=='Bank'&&m!=='EzCash')document.getElementById('otherTitle').innerText=m+' Payment';}
-function copyEz(){navigator.clipboard.writeText('0766006846');alert('Copy Aayiduchu');}
-function copyTxt(t){navigator.clipboard.writeText(t);alert('Copy Aayiduchu: '+t);}
-function fixRN(el){var v=el.value.replace(/[^0-9]/g,'');if(v.indexOf('2026')!==0){v='2026'+v.replace(/^2026/,'');}v=v.slice(0,14);el.value=v;document.getElementById('rnCount').innerText='Ippo: '+v.length+' / 14';}
-function saveRecharge(obj){var arr=JSON.parse(localStorage.getItem('abi_recharge')||'[]');arr.unshift(obj);localStorage.setItem('abi_recharge',JSON.stringify(arr));renderRecharge();}
-function renderRecharge(){var arr=JSON.parse(localStorage.getItem('abi_recharge')||'[]');var h=document.getElementById('rechargeList');if(!h)return;if(arr.length==0){h.innerHTML='<p>Innum recharge illa</p>';return;}h.innerHTML=arr.map(function(o){return '<div class="hist-item"><b>LKR '+o.amount+'</b> - '+o.method+'<br>'+(o.rn?'RN: '+o.rn+'<br>':'')+o.date+'</div>';}).join('');}
-function sendBankProof(){var a=document.getElementById('reAmt').value.trim();if(!a){alert('Amount podu da!');return;}var rn=document.getElementById('bankRN').value.trim();if(!rn){alert('Reference podu da!');return;}var msg='Hi ABI TOP UP! BANK PROOF Amount: LKR '+a+' Reference: '+rn;saveRecharge({amount:a,method:'Bank Transfer',rn:rn,date:new Date().toLocaleString()});window.open('https://wa.me/94702989117?text='+encodeURIComponent(msg));}
-function recharge(){var a=document.getElementById('reAmt').value.trim();if(!a){alert('Amount podu da!');return;}if(!payMethod){alert('Payment Method select pannu da!');return;}if(payMethod==='EzCash'){var myEz=document.getElementById('myEz').value.trim();var rn=document.getElementById('rnNum').value.trim();if(myEz.length!==10){alert('EzCash Number 10 digits podu da!');return;}if(rn.length!==14){alert('RN 14 digits irukkanum da!');return;}var msg='Hi ABI TOP UP! RECHARGE Amount: LKR '+a+' EzCash: '+myEz+' RN: '+rn;saveRecharge({amount:a,method:'EzCash',rn:rn,date:new Date().toLocaleString()});window.open('https://wa.me/94702989117?text='+encodeURIComponent(msg));return;}if(payMethod==='Bank'){var rn2=document.getElementById('bankRN').value.trim();if(!rn2){alert('Reference podu da!');return;}var msg2='Hi ABI TOP UP! RECHARGE Amount: LKR '+a+' Bank Ref: '+rn2;saveRecharge({amount:a,method:'Bank Transfer',rn:rn2,date:new Date().toLocaleString()});window.open('https://wa.me/94702989117?text='+encodeURIComponent(msg2));return;}var msg3='Hi ABI TOP UP! RECHARGE Amount: LKR '+a+' Payment: '+payMethod;saveRecharge({amount:a,method:payMethod,date:new Date().toLocaleString()});window.open('https://wa.me/94702989117?text='+encodeURIComponent(msg3));}
-function shareApp(){var link=window.location.href;window.open('https://wa.me/?text='+encodeURIComponent('ABI TOP UP Check pannu da! '+link));}
-renderOrders();renderRecharge();
-</script></body></html>
-<script>
-<script>
-// FIX - Illatha 3 page-a CREATE pannu - Ithu illana onnum work aagathu!
-(function(){
-  // ff, lvpass, offer - illana create pannu
-  var pages = ['ff','lvpass','offer'];
-  pages.forEach(function(id){
-    if(!document.getElementById(id)){
-      var d = document.createElement('div');
-      d.id = id;
-      d.className = 'page';
-      // Nav-kku munnadi podu - Buybar-kku munnadi
-      var nav = document.querySelector('.nav');
-      if(nav) document.body.insertBefore(d, nav);
-      else document.body.appendChild(d);
-      console.log('Created page: ' + id);
-    }
-  });
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SL TOP UP - ABI</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0f0f1a;color:#fff;padding-bottom:80px}
+.top{background:#ff6b00;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99}
+.logo{display:flex;align-items:center;gap:8px}.logo .lg{width:38px;height:38px;background:#000;color:#ff6b00;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold}.logo b{font-size:19px;line-height:1}.logo small{font-size:10px;color:#000;font-weight:bold}
+.page{display:none;padding:12px}.page.active{display:block}
+.welcome{background:linear-gradient(135deg,#a855f7,#ff6b00);border-radius:15px;padding:16px;margin-bottom:12px}
+.welcome h2{font-size:20px}.welcome p{font-size:13px;opacity:.95}
+.search{background:#1a1a2e;border-radius:10px;padding:11px;color:#888;margin-bottom:12px}
+.banner{border-radius:15px;height:140px;background:url('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=800') center/cover;display:flex;align-items:flex-end}
+.banner div{background:rgba(0,0,0,.65);width:100%;padding:12px;border-radius:0 0 15px 15px}
+.cat{display:flex;gap:10px;overflow:auto;padding:8px 0}
+.cat div{background:#1a1a2e;border-radius:12px;padding:11px 16px;white-space:nowrap;cursor:pointer}
+.cat div.active{border:2px solid #ff6b00;background:#2a1500}
+h2{margin:14px 0 10px;font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#1a1a2e;border-radius:15px;overflow:hidden;cursor:pointer}
+.card .img{height:110px;background-size:cover;background-position:center;display:flex;align-items:flex-end}
+.card .img span{background:rgba(0,0,0,.6);width:100%;text-align:center;padding:4px;font-size:22px}
+.card .in{padding:10px}.price{color:#ffcc00;font-weight:bold;margin:5px 0}.old{color:#888;text-decoration:line-through;font-size:11px;margin-left:5px}
+.buy{background:#ff6b00;border:none;color:#fff;width:100%;padding:8px;border-radius:8px;font-weight:bold}
+input,select{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0;background:#1a1a2e;color:#fff}
+.btn{background:#ff6b00;border:none;color:#fff;width:100%;padding:13px;border-radius:10px;font-weight:bold;font-size:16px;margin-top:10px}
+.btn-green{background:#25D366}
+.item{background:#1a1a2e;border-radius:12px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item button{background:#ff6b00;border:none;color:#fff;padding:8px 14px;border-radius:8px;font-weight:bold;white-space:nowrap}
+.item .thumb{width:60px;height:60px;border-radius:10px;background-size:cover;background-position:center;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:24px}
+.success{background:#14532d;color:#4ade80;padding:10px;border-radius:10px;margin:8px 0;display:none;font-weight:bold}
+.error{background:#5a1111;color:#ff8a8a;padding:10px;border-radius:10px;margin:8px 0;display:none;font-weight:bold}
+.pcard{background:linear-gradient(135deg,#ff6b00,#a855f7);border-radius:15px;padding:18px;margin:10px 0}
+.row{display:flex;gap:10px}.box{background:#1a1a2e;border-radius:12px;padding:14px;flex:1;text-align:center}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#1a1a2e;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #333;z-index:99}
+.bottom div{text-align:center;font-size:11px;cursor:pointer;color:#aaa}.bottom div.active{color:#ff6b00}
+.pay{display:flex;gap:10px}.pay div{background:#1a1a2e;border-radius:10px;padding:12px;flex:1;text-align:center;cursor:pointer;border:2px solid transparent}.pay div.sel{border-color:#ff6b00}
+.wa-float{position:fixed;right:14px;bottom:85px;background:#25D366;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:100;box-shadow:0 4px 15px rgba(0,0,0,.4);cursor:pointer}
+.back{background:#333;color:#fff;border:none;padding:8px 14px;border-radius:8px;margin-bottom:10px}
+</style></head>
+<body>
+<div class="top"><div class="logo"><div class="lg">SL</div><div><b>SL TOP UP</b><br><small>ABI TOP UP • SRI LANKA</small></div></div><div onclick="show('profile')">👤</div></div>
 
-  // show() function-a fix pannu - page illana error varakoodathu
-  var oldShow = window.show;
-  window.show = function(id){
-    var all = document.getElementsByClassName('page');
-    for(var i=0;i<all.length;i++){ all[i].classList.remove('on'); }
-    var target = document.getElementById(id);
-    if(!target){ alert('Page illa da! Refresh pannu! - ' + id); return; }
-    target.classList.add('on');
-    var navs = document.querySelectorAll('.nav span');
-    for(var j=0;j<navs.length;j++){ navs[j].classList.remove('on'); }
-    var n = document.getElementById('n-'+id);
-    if(n) n.classList.add('on');
-    // FF / LV / Offer ku nav highlight vendaam - avanga shop la irunthu varuvanga
-    window.scrollTo(0,0);
-    // Buybar-a hide pannu - vera page ku pona
-    var bb = document.getElementById('buybar');
-    if(bb && (id==='ff' || id==='lvpass' || id==='offer' || id==='home' || id==='shop')){ 
-      // FF la Buybar-a kaatu vendaam - avanga thani Buybar irukku
-      if(id==='ff' || id==='lvpass' || id==='offer') bb.style.display='none';
-    }
-  };
-  console.log('FIX DONE - 3 page created!');
-})();
+<!-- HOME -->
+<div id="p-home" class="page active">
+<div class="welcome"><p id="wish">👋 Welcome!</p><h2>Vanakkam! ABI TOP UP-ku Welcome da! 🔥</h2><p>FF Diamonds • Membership • LV Pass • Offer - Lowest Price!</p></div>
+<div class="search">🔍 Search Diamonds, Membership...</div>
+<div class="banner"><div><h3>🔥 FREE FIRE TOP UP</h3><p>Instant Delivery • 24/7 Available</p></div></div>
+<div class="cat"><div class="active" onclick="show('shop')">🔥 All</div><div onclick="openCat('ff')">💎 FF Sri Lanka</div><div onclick="openCat('lv')">⭐ LV Pass</div><div onclick="openCat('offer')">🎁 Offer</div><div onclick="openCat('sg')">🌏 FF Singapore</div></div>
+<h2>🔥 Popular Now</h2><div class="grid" id="gridHome"></div>
+<h2>💎 FF Sri Lanka</h2><div class="grid" id="gridHomeFF"></div>
+</div>
+
+<!-- SHOP -->
+<div id="p-shop" class="page">
+<h2>🛍️ Shop</h2>
+<div class="cat"><div class="active" onclick="openCat('ff',this)">💎 FF Sri Lanka</div><div onclick="openCat('lv',this)">⭐ LV Pass</div><div onclick="openCat('offer',this)">🎁 Offer</div><div onclick="openCat('sg',this)">🌏 FF Singapore</div></div>
+<div id="shopDetail"></div>
+</div>
+
+<!-- RECHARGE -->
+<div id="p-recharge" class="page">
+<h2>⚡ Recharge</h2>
+<p style="color:#aaa">rn podu - Product select pannu - WhatsApp la order pannu</p
+<div id="r-msg" class="success">✅ UID Success! 10 Numbers Correct!</div>
+<div id="r-err" class="error">❌ rn 14 Numbers-a irukkanum da!</div>
+<label>Mode:</label><select id="r-mode"><option>FF Sri Lanka</option><option>LV Pass</option><option>Offer</option><option>FF Singapore</option></select>
+<label>Product:</label><select id="r-prod"></select>
+<label>Payment:</label><div class="pay" id="payBox"><div class="sel" onclick="selPay(this,'Bank Transfer')">🏦 Bank</div><div onclick="selPay(this,'KOKO')">💳 KOKO</div><div onclick="selPay(this,'WhatsApp')">💬 WhatsApp</div></div>
+<div style="background:#1a1a2e;border-radius:12px;padding:12px;margin-top:12px">Total: <b id="r-total" style="color:#ffcc00">LKR 0</b></div>
+<button class="btn" onclick="doRecharge()">⚡ RECHARGE NOW</button>
+<button class="btn btn-green" onclick="sendWhatsApp()">💬 WhatsApp la Order Anuppu</button><!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SL TOP UP - ABI</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0f0f1a;color:#fff;padding-bottom:80px}
+.top{background:#ff6b00;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99}
+.logo{display:flex;align-items:center;gap:8px}.logo .lg{width:38px;height:38px;background:#000;color:#ff6b00;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold}.logo b{font-size:19px;line-height:1}.logo small{font-size:10px;color:#000;font-weight:bold}
+.page{display:none;padding:12px}.page.active{display:block}
+.welcome{background:linear-gradient(135deg,#a855f7,#ff6b00);border-radius:15px;padding:16px;margin-bottom:12px}
+.welcome h2{font-size:20px}.welcome p{font-size:13px;opacity:.95}
+.search{background:#1a1a2e;border-radius:10px;padding:11px;color:#888;margin-bottom:12px}
+.banner{border-radius:15px;height:140px;background:url('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=800') center/cover;display:flex;align-items:flex-end}
+.banner div{background:rgba(0,0,0,.65);width:100%;padding:12px;border-radius:0 0 15px 15px}
+.cat{display:flex;gap:10px;overflow:auto;padding:8px 0}
+.cat div{background:#1a1a2e;border-radius:12px;padding:11px 16px;white-space:nowrap;cursor:pointer}
+.cat div.active{border:2px solid #ff6b00;background:#2a1500}
+h2{margin:14px 0 10px;font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#1a1a2e;border-radius:15px;overflow:hidden;cursor:pointer}
+.card .img{height:110px;background-size:cover;background-position:center;display:flex;align-items:flex-end}
+.card .img span{background:rgba(0,0,0,.6);width:100%;text-align:center;padding:4px;font-size:22px}
+.card .in{padding:10px}.price{color:#ffcc00;font-weight:bold;margin:5px 0}.old{color:#888;text-decoration:line-through;font-size:11px;margin-left:5px}
+.buy{background:#ff6b00;border:none;color:#fff;width:100%;padding:8px;border-radius:8px;font-weight:bold}
+input,select{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0;background:#1a1a2e;color:#fff}
+.btn{background:#ff6b00;border:none;color:#fff;width:100%;padding:13px;border-radius:10px;font-weight:bold;font-size:16px;margin-top:10px}
+.btn-green{background:#25D366}
+.item{background:#1a1a2e;border-radius:12px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item button{background:#ff6b00;border:none;color:#fff;padding:8px 14px;border-radius:8px;font-weight:bold;white-space:nowrap}
+.item .thumb{width:60px;height:60px;border-radius:10px;background-size:cover;background-position:center;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:24px}
+.success{background:#14532d;color:#4ade80;padding:10px;border-radius:10px;margin:8px 0;display:none;font-weight:bold}
+.error{background:#5a1111;color:#ff8a8a;padding:10px;border-radius:10px;margin:8px 0;display:none;font-weight:bold}
+.pcard{background:linear-gradient(135deg,#ff6b00,#a855f7);border-radius:15px;padding:18px;margin:10px 0}
+.row{display:flex;gap:10px}.box{background:#1a1a2e;border-radius:12px;padding:14px;flex:1;text-align:center}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#1a1a2e;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #333;z-index:99}
+.bottom div{text-align:center;font-size:11px;cursor:pointer;color:#aaa}.bottom div.active{color:#ff6b00}
+.pay{display:flex;gap:10px}.pay div{background:#1a1a2e;border-radius:10px;padding:12px;flex:1;text-align:center;cursor:pointer;border:2px solid transparent}.pay div.sel{border-color:#ff6b00}
+.wa-float{position:fixed;right:14px;bottom:85px;background:#25D366;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:100;box-shadow:0 4px 15px rgba(0,0,0,.4);cursor:pointer}
+.back{background:#333;color:#fff;border:none;padding:8px 14px;border-radius:8px;margin-bottom:10px}
+</style></head>
+<body>
+<div class="top"><div class="logo"><div class="lg">SL</div><div><b>SL TOP UP</b><br><small>ABI TOP UP • SRI LANKA</small></div></div><div onclick="show('profile')">👤</div></div>
+
+<!-- HOME -->
+<div id="p-home" class="page active">
+<div class="welcome"><p id="wish">👋 Welcome!</p><h2>Vanakkam! ABI TOP UP-ku Welcome da! 🔥</h2><p>FF Diamonds • Membership • LV Pass • Offer - Lowest Price!</p></div>
+<div class="search">🔍 Search Diamonds, Membership...</div>
+<div class="banner"><div><h3>🔥 FREE FIRE TOP UP</h3><p>Instant Delivery • 24/7 Available</p></div></div>
+<div class="cat"><div class="active" onclick="show('shop')">🔥 All</div><div onclick="openCat('ff')">💎 FF Sri Lanka</div><div onclick="openCat('lv')">⭐ LV Pass</div><div onclick="openCat('offer')">🎁 Offer</div><div onclick="openCat('sg')">🌏 FF Singapore</div></div>
+<h2>🔥 Popular Now</h2><div class="grid" id="gridHome"></div>
+<h2>💎 FF Sri Lanka</h2><div class="grid" id="gridHomeFF"></div>
+</div>
+
+<!-- SHOP -->
+<div id="p-shop" class="page">
+<h2>🛍️ Shop</h2>
+<div class="cat"><div class="active" onclick="openCat('ff',this)">💎 FF Sri Lanka</div><div onclick="openCat('lv',this)">⭐ LV Pass</div><div onclick="openCat('offer',this)">🎁 Offer</div><div onclick="openCat('sg',this)">🌏 FF Singapore</div></div>
+<div id="shopDetail"></div>
+</div>
+
+<!-- RECHARGE -->
+<div id="p-recharge" class="page">
+<h2>⚡ Recharge</h2>
+<p style="color:#aaa">UID podu - Product select pannu - WhatsApp la order pannu</p>
+<label>FF rn (14 Numbers):</label><input id="r-uid" type="tel" maxlength="14" placeholder="Ex: 202612345678" oninput="checkUID('r-rn','r-msg')">
+<div id="r-msg" class="success">✅ rn Success! 14 Numbers Correct!</div>
+<div id="r-err" class="error">❌ rn 14 Numbers-a irukkanum da!</div>
+<label>Mode:</label><select id="r-mode"><option>FF Sri Lanka</option><option>LV Pass</option><option>Offer</option><option>FF Singapore</option></select>
+<label>Product:</label><select id="r-prod"></select>
+<label>Payment:</label><div class="pay" id="payBox"><div class="sel" onclick="selPay(this,'Bank Transfer')">🏦 Bank</div><div onclick="selPay(this,'KOKO')">💳 KOKO</div><div onclick="selPay(this,'WhatsApp')">💬 WhatsApp</div></div>
+<div style="background:#1a1a2e;border-radius:12px;padding:12px;margin-top:12px">Total: <b id="r-total" style="color:#ffcc00">LKR 0</b></div>
+<button class="btn" onclick="doRecharge()">⚡ RECHARGE NOW</button>
+<button class="btn btn-green" onclick="sendWhatsApp()">💬 WhatsApp la Order Anuppu</button>
+<h2>📜 Recharge History</h2><div id="rechargeHist"></div>
+</div>
+
+<!-- HISTORY -->
+<div id="p-history" class="page">
+<h2>📜 Top Up History</h2>
+<p style="color:#aaa">Nee panna ella Top Up-um inga irukku</p>
+<div id="histList"></div>
+<button class="btn" style="background:#333" onclick="clearHist()">Clear History</button>
+</div>
+
+<!-- PROFILE -->
+<div id="p-profile" class="page">
+<h2>👤 Profile - ID Login</h2>
+<div id="loginBox">
+<p style="color:#aaa">Login pannu - Un orders save aagum</p>
+<label>Your Name:</label><input id="p-name" placeholder="Ex: Abisanth">
+<label>FF UID (10 Numbers):</label><input id="p-uid" type="tel" maxlength="10" placeholder="Ex: 1234567890" oninput="checkUID('p-uid','p-msg')">
+<div id="p-msg" class="success">✅ UID Success!</div>
+<div id="p-err" class="error">❌ UID 10 Numbers-a irukkanum!</div>
+<button class="btn" onclick="doLogin()">🔐 LOGIN</button>
+</div>
+<div id="profileBox" style="display:none">
+<div class="pcard"><p>Welcome Back!</p><h3 id="prof-name">USER 👋</h3><p>UID: <span id="prof-uid"></span></p><p>ID: <b>SL-<span id="prof-id"></span></b></p></div>
+<div class="row"><div class="box"><b id="prof-orders">0</b><br>Orders</div><div class="box"><b id="prof-spent">0</b><br>Total Spent</div></div>
+<button class="btn" style="background:#333" onclick="doLogout()">Logout</button>
+<div style="margin-top:15px"><div class="item" onclick="show('history')">📜 My Orders <span>›</span></div><div class="item" onclick="show('recharge')">⚡ Recharge <span>›</span></div><div class="item" onclick="openWhatsApp('Hi! Help venum')">💬 WhatsApp Support <span>›</span></div></div>
+</div>
+</div>
+
+<div class="bottom">
+<div class="active" data-nav="home" onclick="show('home')">🏠<br>Home</div>
+<div data-nav="shop" onclick="show('shop')">🛍️<br>Shop</div>
+<div data-nav="recharge" onclick="show('recharge')">⚡<br>Recharge</div>
+<div data-nav="history" onclick="show('history')">📜<br>History</div>
+<div data-nav="profile" onclick="show('profile')">👤<br>Profile</div>
+</div>
+
+<div class="wa-float" onclick="openWhatsApp('Hi ABI TOP UP! Help venum!')">💬</div>
+
+<script>
+var WA_NUMBER='94702989117'; // <-- ITHA UN WHATSAPP NUMBER-A MAATHU DA! 94 + Number
+var IMG={
+diamond:'https://images.unsplash.com/photo-1614294148960-9aa740632a87?w=400',
+monthly:'https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400',
+weekly:'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=400',
+lite:'https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=400',
+lv:'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400',
+offer:'https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400',
+sg:'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400'
+};
+var DATA={
+ff:[
+{n:"25 Diamonds",p:120,o:150,e:"💎",img:'diamond',type:"Diamond"},
+{n:"100 Diamonds",p:350,o:420,e:"💎",img:'diamond',type:"Diamond"},
+{n:"310 Diamonds",p:1000,o:1150,e:"💎",img:'diamond',type:"Diamond"},
+{n:"520 Diamonds",p:1700,o:1950,e:"💎",img:'diamond',type:"Diamond"},
+{n:"1060 Diamonds",p:3300,o:3650,e:"💎",img:'diamond',type:"Diamond"},
+{n:"2180 Diamonds",p:6500,o:7200,e:"💎",img:'diamond',type:"Diamond"},
+{n:"5600 Diamonds",p:15750,o:17500,e:"💎",img:'diamond',type:"Diamond"},
+{n:"Weekly Lite",p:150,o:180,e:"🎫",img:'lite',type:"Membership"},
+{n:"Weekly",p:580,o:650,e:"🎫",img:'weekly',type:"Membership"},
+{n:"Monthly",p:2898,o:3200,e:"🎫",img:'monthly',type:"Membership"}],
+lv:[
+{n:"LVL 6 Pass",p:120,o:150,e:"⭐",img:'lv',type:"LV Pass"},
+{n:"LVL 10 Pass",p:235,o:280,e:"⭐",img:'lv',type:"LV Pass"},
+{n:"LVL 15 Pass",p:440,o:500,e:"⭐",img:'lv',type:"LV Pass"},
+{n:"LVL 20 Pass",p:650,o:720,e:"⭐",img:'lv',type:"LV Pass"},
+{n:"LVL 25 Pass",p:930,o:1050,e:"⭐",img:'lv',type:"LV Pass"},
+{n:"LVL 30 Pass",p:1200,o:1350,e:"⭐",img:'lv',type:"LV Pass"}],
+offer:[
+{n:"150 Diamonds Offer",p:439,o:550,e:"🔥",img:'offer',type:"Offer"},
+{n:"310 Diamonds Offer",p:889,o:1050,e:"🔥",img:'offer',type:"Offer"},
+{n:"520 Diamonds Offer",p:1499,o:1750,e:"🔥",img:'offer',type:"Offer"},
+{n:"1060 Diamonds Offer",p:3099,o:3500,e:"🔥",img:'offer',type:"Offer"},
+{n:"2180 Diamonds Offer",p:6199,o:7000,e:"🔥",img:'offer',type:"Offer"}],
+sg:[
+{n:"25 Diamonds SG",p:130,o:160,e:"💎",img:'sg',type:"Diamond"},
+{n:"100 Diamonds SG",p:380,o:450,e:"💎",img:'sg',type:"Diamond"},
+{n:"310 Diamonds SG",p:1050,o:1200,e:"💎",img:'sg',type:"Diamond"},
+{n:"Weekly Lite SG",p:160,o:190,e:"🎫",img:'lite',type:"Membership"},
+{n:"Weekly SG",p:600,o:680,e:"🎫",img:'weekly',type:"Membership"},
+{n:"Monthly SG",p:2950,o:3300,e:"🎫",img:'monthly',type:"Membership"}]
+};
+var TITLES={ff:"💎 FF Sri Lanka",lv:"⭐ Level Up Pass",offer:"🎁 Offer - Diamond Box",sg:"🌏 FF Singapore"};
+var MODES={ff:"FF Sri Lanka",lv:"LV Pass",offer:"Offer",sg:"FF Singapore"};
+var payMethod='Bank Transfer';
+var curCat='ff';
+function wish(){var h=new Date().getHours();var w=h<12?"🌅 Good Morning! Vanakkam da!":h<17?"☀️ Good Afternoon! Vanakkam da!":"🌙 Good Evening! Vanakkam da!";document.getElementById('wish').innerText=w;}
+function cardHTML(x,cat){var img=IMG[x.img];return '<div class="card" onclick="goRecharge(\''+cat+'\',\''+x.n+'\')"><div class="img" style="background-image:url('+img+')"><span>'+x.e+'</span></div><div class="in"><b>'+x.n+'</b><div style="color:#aaa;font-size:11px">'+x.type+' • '+MODES[cat]+'</div><div class="price">LKR '+x.p+' <span class="old">LKR '+x.o+'</span></div><button class="buy">BUY NOW</button></div></div>'}
+function renderHome(){document.getElementById('gridHome').innerHTML=DATA.ff.slice(0,4).map(function(x){return cardHTML(x,'ff')}).join('');document.getElementById('gridHomeFF').innerHTML=DATA.ff.slice(4,10).map(function(x){return cardHTML(x,'ff')}).join('');}
+function openCat(cat,el){curCat=cat;show('shop');if(el){document.querySelectorAll('#p-shop .cat div').forEach(function(d){d.classList.remove('active')});el.classList.add('active')}
+var title=TITLES[cat];
+var uidVal=localStorage.getItem('abi_uid')||'';
+var html='<h2>'+title+'</h2><label>UID - 10 Numbers:</label><input id="shop-uid" type="tel" maxlength="10" value="'+uidVal+'" placeholder="UID - 10 Numbers" oninput="checkUID(\'shop-uid\',\'shop-msg\')"><div id="shop-msg" class="success">✅ UID Success! 10 Numbers Correct!</div><div id="shop-err" class="error">❌ UID 10 Numbers-a irukkanum!</div>';
+html+='<div style="margin-top:8px">'+DATA[cat].map(function(x){return '<div class="item" onclick="goRecharge(\''+cat+'\',\''+x.n+'\')"><div class="thumb" style="background-image:url('+IMG[x.img]+')">'+x.e+'</div><div style="flex:1"><b>'+x.n+'</b><br><span style="color:#aaa;font-size:12px">'+x.type+'</span><br><span style="color:#ffcc00">LKR '+x.p+'</span> <span style="color:#888;text-decoration:line-through;font-size:12px">LKR '+x.o+'</span></div><button>BUY</button></div>'}).join('')+'</div>';
+document.getElementById('shopDetail').innerHTML=html;
+if(uidVal) checkUID('shop-uid','shop-msg');
+}
+function checkUID(inputId,msgId){var v=document.getElementById(inputId).value.replace(/\D/g,'');document.getElementById(inputId).value=v;var ok=v.length===10;var msg=document.getElementById(msgId);var err=document.getElementById(inputId.replace('uid','err').replace('shop-uid','shop-err').replace('r-uid','r-err').replace('p-uid','p-err'));
+if(msg) msg.style.display=ok?'block':'none';if(err) err.style.display=(v.length>0 && !ok)?'block':'none';return ok;}
+function show(p){document.querySelectorAll('.page').forEach(function(d){d.classList.remove('active')});document.getElementById('p-'+p).classList.add('active');document.querySelectorAll('.bottom div').forEach(function(d){d.classList.remove('active')});var b=document.querySelector('[data-nav="'+p+'"]');if(b)b.classList.add('active');window.scrollTo(0,0);if(p==='history')loadHist();if(p==='recharge')loadRechargeHist();if(p==='profile')loadProfile();}
+function goRecharge(cat,name){show('recharge');var mode=MODES[cat];document.getElementById('r-mode').value=mode;var sel=document.getElementById('r-prod');for(var i=0;i<sel.options.length;i++){if(sel.options[i].text.indexOf(name)>-1){sel.selectedIndex=i;break;}}var uid=localStorage.getItem('abi_uid')||'';if(uid) document.getElementById('r-uid').value=uid;updateTotal();}
+function selPay(el,m){payMethod=m;document.querySelectorAll('#payBox div').forEach(function(d){d.classList.remove('sel')});el.classList.add('sel');}
+function updateTotal(){var v=document.getElementById('r-prod').value;var p=v?v.split('|')[2]:0;document.getElementById('r-total').innerText='LKR '+p;}
+function buildProd(){var sel=document.getElementById('r-prod');var all=[];['ff','lv','offer','sg'].forEach(function(c){DATA[c].forEach(function(x){all.push(MODES[c]+'|'+x.n+'|'+x.p)})});sel.innerHTML=all.map(function(s){var a=s.split('|');return '<option value="'+s+'">'+a[1]+' - LKR '+a[2]+' ('+a[0]+')</option>'}).join('');}
+document.getElementById('r-prod').addEventListener('change',updateTotal);
+document.getElementById('r-mode').addEventListener('change',function(){var m=this.value;var sel=document.getElementById('r-prod');for(var i=0;i<sel.options.length;i++){if(sel.options[i].value.indexOf(m+'|')===0){sel.selectedIndex=i;break;}}updateTotal();});
+function getOrderData(){var uid=document.getElementById('r-uid').value;var v=document.getElementById('r-prod').value.split('|');return {uid:uid,mode:v[0],name:v[1],price:v[2],pay:payMethod};}
+function doRecharge(){if(!checkUID('r-uid','r-msg')){alert('UID 10 Numbers-a podu da!');return;}var o=getOrderData();o.date=new Date().toLocaleString();var h=JSON.parse(localStorage.getItem('abi_hist')||'[]');h.unshift(o);localStorage.setItem('abi_hist',JSON.stringify(h));localStorage.setItem('abi_uid',o.uid);alert('✅ Order Success!\nUID: '+o.uid+'\nOrder: '+o.name+'\nMode: '+o.mode+'\nPrice: LKR '+o.price);show('history');}
+function sendWhatsApp(){if(!checkUID('r-uid','r-msg')){alert('UID 10 Numbers-a podu da!');return;}var o=getOrderData();var msg='Hi ABI TOP UP! Order Panna Venum%0A%0AUID - '+o.uid+'%0AOrder - '+o.name+'%0AMode - '+o.mode+'%0APrice - LKR '+o.price+'%0APayment - '+o.pay;window.open('https://wa.me/'+WA_NUMBER+'?text='+msg,'_blank');doRecharge();}
+function openWhatsApp(msg){window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg),'_blank');}
+function loadHist(){var h=JSON.parse(localStorage.getItem('abi_hist')||'[]');if(!h.length){document.getElementById('histList').innerHTML='<p style="color:#aaa">Innum Top Up illa da!</p>';return;}document.getElementById('histList').innerHTML=h.map(function(o){return '<div class="item"><div><b>'+o.name+'</b><br><span style="color:#aaa;font-size:12px">UID: '+o.uid+' • '+o.mode+' • '+o.date+'</span></div><div><b style="color:#ffcc00">LKR '+o.price+'</b><br><span style="color:#4ade80;font-size:12px">✅ Success</span></div></div>'}).join('');}
+function loadRechargeHist(){var h=JSON.parse(localStorage.getItem('abi_hist')||'[]');document.getElementById('rechargeHist').innerHTML=h.slice(0,5).map(function(o){return '<div class="item"><div><b>'+o.name+'</b><br><span style="color:#aaa;font-size:12px">'+o.date+'</span></div><b style="color:#ffcc00">LKR '+o.price+'</b></div>'}).join('')||'<p style="color:#aaa">Innum illa</p>';}
+function clearHist(){localStorage.removeItem('abi_hist');loadHist();loadRechargeHist();}
+function doLogin(){if(!checkUID('p-uid','p-msg')){alert('UID 10 Numbers-a podu da!');return;}var name=document.getElementById('p-name').value||'ABI USER';var uid=document.getElementById('p-uid').value;localStorage.setItem('abi_uid',uid);localStorage.setItem('abi_name',name);localStorage.setItem('abi_id','SL-'+uid.slice(-4));alert('✅ Login Success! Vanakkam '+name+'!');loadProfile();}
+function doLogout(){localStorage.removeItem('abi_uid');localStorage.removeItem('abi_name');localStorage.removeItem('abi_id');loadProfile();}
+function loadProfile(){var uid=localStorage.getItem('abi_uid');var name=localStorage.getItem('abi_name');if(uid){document.getElementById('loginBox').style.display='none';document.getElementById('profileBox').style.display='block';document.getElementById('prof-name').innerText=name+' 👋';document.getElementById('prof-uid').innerText=uid;document.getElementById('prof-id').innerText=localStorage.getItem('abi_id');document.getElementById('r-uid').value=uid;var h=JSON.parse(localStorage.getItem('abi_hist')||'[]');var spent=0;h.forEach(function(o){spent+=parseInt(o.price)});document.getElementById('prof-orders').innerText=h.length;document.getElementById('prof-spent').innerText='LKR '+spent;}else{document.getElementById('loginBox').style.display='block';document.getElementById('profileBox').style.display='none';}}
+wish();renderHome();buildProd();updateTotal();openCat('ff',null);loadProfile();loadHist();
 </script>
+</body></html>
+<h2>📜 Recharge History</h2><div id="rechargeHist"></div>
+</div>
+
+<!-- HISTORY -->
+<div id="p-history" class="page">
+<h2>📜 Top Up History</h2>
+<p style="color:#aaa">Nee panna ella Top Up-um inga irukku</p>
+<div id="histList"></div>
+<button class="btn" style="background:#333" onclick="clearHist()">Clear History</button>
+</div>
+
+<!-- PROFILE -->
+<div id="p-profile" class="page">
+<h2>👤 Profile - ID Login</h2>
+<div id="loginBox">
+<p style="color:#aaa">Login pannu - Un orders save aagum</p>
+<label>Your Name:</label><input id="p-name" placeholder="Ex: Abisanth">
+
+<button class="btn" onclick="doLogin()">🔐 LOGIN</button>
+
+<div id="profileBox" style="display:none">
+<div class="pcard"><p>Welcome Back!</p><h3 id="prof-name">USER 👋</h3><p>UID: <span id="prof-uid"></span></p><p>ID: <b>SL-<span id="prof-id"></span></b></p></div>
+<div class="row"><div class="box"><b id="prof-orders">0</b><br>Orders</div><div class="box"><b id="prof-spent">0</b><br>Total Spent</div></div>
+<button class="btn" style="background:#333" onclick="doLogout()">Logout</button>
+<div style="margin-top:15px"><div class="item" onclick="show('history')">📜 My Orders <span>›</span></div><div class="item" onclick="show('recharge')">⚡ Recharge <span>›</span></div><div class="item" onclick="openWhatsApp('Hi! Help venum')">💬 WhatsApp Support <span>›</span></div></div>
+<div class="bottom">
+<div class="active" data-nav="home" onclick="show('home')">🏠<br>Home</div>
+<div data-nav="shop" onclick="show('shop')">🛍️<br>Shop</div>
+<div data-nav="recharge" onclick="show('recharge')">⚡<br>Recharge</div>
+<div data-nav="history" onclick="show('history')">📜<br>History</div>
+<div data-nav="profile" onclick="show('profile')">👤<br>Profile</div>
+
+<div class="wa-float" onclick="openWhatsApp('Hi ABI TOP UP! Help venum!')">💬</div>
+
 <script>
-// ================= ABI TOP UP - FULL FINAL - ORUYE CODE - KEELA ADD PANNU =================
-window.addEventListener('load', function(){
-
-// ---------- SHOP - 3 THANi ----------
-var shop=document.getElementById('shop');
-if(shop){
-shop.innerHTML=`
-<div class="htg-head"><h2>SHOP</h2><p>Ethu venum? Thaniya Select Pannu!</p></div>
-<div class="card" onclick="show('ff')" style="cursor:pointer;display:flex;gap:12px;align-items:center"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=200" style="width:70px;height:70px;border-radius:12px;object-fit:cover"><div><b>💎 FF Sri Lanka</b><p>Diamonds + Membership</p><p>From LKR 120 →</p></div></div>
-<div class="card" onclick="show('lvpass')" style="cursor:pointer;display:flex;gap:12px;align-items:center"><img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=200" style="width:70px;height:70px;border-radius:12px;object-fit:cover"><div><b>⭐ LV Pass</b><p>LVL 6 to 30</p><p>From LKR 120 →</p></div></div>
-<div class="card" onclick="show('offer')" style="cursor:pointer;display:flex;gap:12px;align-items:center"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=200" style="width:70px;height:70px;border-radius:12px;object-fit:cover"><div><b>🔥 Offer</b><p>Special Offer Packs</p><p>From LKR 439 →</p></div></div>
-`;
+var WA_NUMBER='94702989117'; // <-- ITHA UN WHATSAPP NUMBER-A MAATHU DA! 94 + Number
+var IMG={
+diamond:'https://images.unsplash.com/photo-1614294148960-9aa740632a87?w=400',
+monthly:'https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400',
+weekly:'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=400',
+lite:'https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=400',
+lv:'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400',
+offer:'https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400',
+sg:'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400'
+};
+var DATA={
+ff:[
+{n:"25 Diamonds",p:120,o:150,e:"💎",img:'diamond',type:"Diamond"},
+{n:"100 Diamonds",p:350,o:420,e:"💎",img:'diamond',type:"Diamond"},
+{n:"310 Diamonds",p:1000,o:1150,e:"💎",img:'diamond',type:"Diamond"},
+{n:"520 Diamonds",p:1700,o:1950,e:"💎",img:'diamond',type:"Diamond"},
+{n:"1060 Diamonds",p:3300,o:3650,e:"💎",img:'diamond',type:"Diamond"},
+{n:"2180 Diamonds",p:6500,o:7200,e:"💎",img:'diamond',type:"Diamond"},
+{n:"5600 Diamonds",p:15750,o:17500,e:"💎",img:'diamond',type:"Diamond"},
+{n:"Weekly Lite",p:150,o:180,e:"🎫",img:'lite',type:"Membership"},
+{n:"Weekly",p:580,o:650,e:"🎫",img:'weekly',type:"Membership"},
+{n:"Monthly",p:2898,o:3200,e:"🎫",img:'monthly',type:"Membership"}],
+lv:[
+{n:"LVL 6 Pass",p:120,o:150,e:"⭐",img:'lv',type:"LV Pass"},
+{n:"LVL 10 Pass",p:235,o:280,e:"⭐",img:'lv',type:"LV Pass"},
+{n:"LVL 15 Pass",p:440,o:500,e:"⭐",img:'lv',type:"LV Pass"},
+{n:"LVL 20 Pass",p:650,o:720,e:"⭐",img:'lv',type:"LV Pass"},
+{n:"LVL 25 Pass",p:930,o:1050,e:"⭐",img:'lv',type:"LV Pass"},
+{n:"LVL 30 Pass",p:1200,o:1350,e:"⭐",img:'lv',type:"LV Pass"}],
+offer:[
+{n:"150 Diamonds Offer",p:439,o:550,e:"🔥",img:'offer',type:"Offer"},
+{n:"310 Diamonds Offer",p:889,o:1050,e:"🔥",img:'offer',type:"Offer"},
+{n:"520 Diamonds Offer",p:1499,o:1750,e:"🔥",img:'offer',type:"Offer"},
+{n:"1060 Diamonds Offer",p:3099,o:3500,e:"🔥",img:'offer',type:"Offer"},
+{n:"2180 Diamonds Offer",p:6199,o:7000,e:"🔥",img:'offer',type:"Offer"}],
+sg:[
+{n:"25 Diamonds SG",p:130,o:160,e:"💎",img:'sg',type:"Diamond"},
+{n:"100 Diamonds SG",p:380,o:450,e:"💎",img:'sg',type:"Diamond"},
+{n:"310 Diamonds SG",p:1050,o:1200,e:"💎",img:'sg',type:"Diamond"},
+{n:"Weekly Lite SG",p:160,o:190,e:"🎫",img:'lite',type:"Membership"},
+{n:"Weekly SG",p:600,o:680,e:"🎫",img:'weekly',type:"Membership"},
+{n:"Monthly SG",p:2950,o:3300,e:"🎫",img:'monthly',type:"Membership"}]
+};
+var TITLES={ff:"💎 FF Sri Lanka",lv:"⭐ Level Up Pass",offer:"🎁 Offer - Diamond Box",sg:"🌏 FF Singapore"};
+var MODES={ff:"FF Sri Lanka",lv:"LV Pass",offer:"Offer",sg:"FF Singapore"};
+var payMethod='Bank Transfer';
+var curCat='ff';
+function wish(){var h=new Date().getHours();var w=h<12?"🌅 Good Morning! Vanakkam da!":h<17?"☀️ Good Afternoon! Vanakkam da!":"🌙 Good Evening! Vanakkam da!";document.getElementById('wish').innerText=w;}
+function cardHTML(x,cat){var img=IMG[x.img];return '<div class="card" onclick="goRecharge(\''+cat+'\',\''+x.n+'\')"><div class="img" style="background-image:url('+img+')"><span>'+x.e+'</span></div><div class="in"><b>'+x.n+'</b><div style="color:#aaa;font-size:11px">'+x.type+' • '+MODES[cat]+'</div><div class="price">LKR '+x.p+' <span class="old">LKR '+x.o+'</span></div><button class="buy">BUY NOW</button></div></div>'}
+function renderHome(){document.getElementById('gridHome').innerHTML=DATA.ff.slice(0,4).map(function(x){return cardHTML(x,'ff')}).join('');document.getElementById('gridHomeFF').innerHTML=DATA.ff.slice(4,10).map(function(x){return cardHTML(x,'ff')}).join('');}
+function openCat(cat,el){curCat=cat;show('shop');if(el){document.querySelectorAll('#p-shop .cat div').forEach(function(d){d.classList.remove('active')});el.classList.add('active')}
+var title=TITLES[cat];
+var uidVal=localStorage.getItem('abi_uid')||'';
+var html='<h2>'+title+'</h2><label>UID - 10 Numbers:</label><input id="shop-uid" type="tel" maxlength="10" value="'+uidVal+'" placeholder="UID - 10 Numbers" oninput="checkUID(\'shop-uid\',\'shop-msg\')"><div id="shop-msg" class="success">✅ UID Success! 10 Numbers Correct!</div><div id="shop-err" class="error">❌ UID 10 Numbers-a irukkanum!</div>';
+html+='<div style="margin-top:8px">'+DATA[cat].map(function(x){return '<div class="item" onclick="goRecharge(\''+cat+'\',\''+x.n+'\')"><div class="thumb" style="background-image:url('+IMG[x.img]+')">'+x.e+'</div><div style="flex:1"><b>'+x.n+'</b><br><span style="color:#aaa;font-size:12px">'+x.type+'</span><br><span style="color:#ffcc00">LKR '+x.p+'</span> <span style="color:#888;text-decoration:line-through;font-size:12px">LKR '+x.o+'</span></div><button>BUY</button></div>'}).join('')+'</div>';
+document.getElementById('shopDetail').innerHTML=html;
+if(uidVal) checkUID('shop-uid','shop-msg');
 }
-
-// ---------- 1. FF SRI LANKA ----------
-var ff=document.getElementById('ff');
-if(ff){
-ff.innerHTML=`
-<div class="card" style="background:#f3e8ff;display:flex;gap:12px;align-items:center"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=200" style="width:70px;height:70px;border-radius:12px;object-fit:cover"><div><b>Free Fire by Garena</b><br><span class="small" style="background:#fff;padding:3px 8px;border-radius:10px">Official Supply & Safe</span><br><span class="small" style="background:#fff;padding:3px 8px;border-radius:10px">Delivery Under a Minute</span></div></div>
-<div class="card"><b>In-Game Player ID</b><div class="uidrow"><input id="uid_ff2" placeholder="Enter Player ID"><button onclick="loginUidFF()" style="background:#a855f7">Login UID</button></div><div id="playerBox_ff"></div></div>
-<div class="card"><b>Select Quantity</b><div class="qtybox"><button onclick="chgQty(-1)">-</button><input id="qty" value="1" readonly><button onclick="chgQty(1)">+</button></div><p class="small" style="text-align:center">Max 5 per order</p></div>
-<div class="card"><b>Top-up Amount</b><br><br><b>MemberShip</b><div class="grid" style="margin-top:10px">
-<div class="prod" onclick="sel2(this,'Weekly - 580')"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400"><b>Weekly</b><p>LKR 580.00</p></div>
-<div class="prod" onclick="sel2(this,'Monthly - 2898')"><img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=400"><b>Monthly</b><p>LKR 2898.00</p></div>
-<div class="prod" onclick="sel2(this,'Weekly Lite - 150')"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400"><b>Weekly Lite</b><p>LKR 150.00</p></div>
-</div><hr><br><b>VIP Bundles</b><div class="grid" style="margin-top:10px">
-<div class="prod" onclick="sel2(this,'VIP Bundle - 3478')"><img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=400"><b>VIP Bundle</b><p class="small">1W + 1M</p><p>LKR 3478.00</p></div>
-<div class="prod" onclick="sel2(this,'SVIP Bundle - 5218')"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400"><b>SVIP Bundle</b><p class="small">4W + 1M</p><p>LKR 5218.00</p></div>
-<div class="prod" onclick="sel2(this,'VIP Max - 3628')"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400"><b>VIP Max</b><p class="small">1W+1M+1 Lite</p><p>LKR 3628.00</p></div>
-<div class="prod" onclick="sel2(this,'SVIP Max - 5818')"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400"><b>SVIP Max</b><p class="small">4W+1M+4 Lite</p><p>LKR 5818.00</p></div>
-</div><hr><br><b>Diamonds</b><div class="grid" style="margin-top:10px">
-<div class="prod" onclick="sel2(this,'25 Diamonds - 120')"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400"><b>25 Diamonds</b><p>LKR 120.00</p></div>
-<div class="prod" onclick="sel2(this,'100 Diamonds - 350')"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400"><b>100 Diamonds</b><p>LKR 350.00</p></div>
-<div class="prod" onclick="sel2(this,'310 Diamonds - 1000')"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400"><b>310 Diamonds</b><p>LKR 1000.00</p></div>
-<div class="prod" onclick="sel2(this,'520 Diamonds - 1700')"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400"><b>520 Diamonds</b><p>LKR 1700.00</p></div>
-<div class="prod" onclick="sel2(this,'1060 Diamonds - 3300')"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400"><b>1060 Diamonds</b><p>LKR 3300.00</p></div>
-<div class="prod" onclick="sel2(this,'2180 Diamonds - 6500')"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400"><b>2180 Diamonds</b><p>LKR 6500.00</p></div>
-<div class="prod" onclick="sel2(this,'5600 Diamonds - 15750')"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400"><b>5600 Diamonds</b><p>LKR 15750.00</p></div>
-<div class="prod" onclick="sel2(this,'11500 Diamonds - 33000')"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400"><b>11500 Diamonds</b><p>LKR 33000.00</p></div>
-</div></div>
-`;
-}
-
-// ---------- 2. LV PASS ----------
-var lv=document.getElementById('lvpass');
-if(lv){
-lv.innerHTML=`
-<div style="text-align:center;padding:14px"><h2 style="color:#a855f7">Garena Free Fire Level Up Pass<br>- 5x Diamonds Offer</h2><p style="margin-top:8px;color:#555">Get up to <b>1400x Diamonds</b>! Singapore (SG) Region only.</p></div>
-<div class="card"><b>In-Game Player ID</b><div class="uidrow"><input id="uid_lv2" placeholder="Enter Player ID"><button onclick="loginLv()" style="background:#a855f7">Set</button></div><div id="playerBox_lv"></div><div style="background:#fff3cd;padding:12px;border-radius:10px;font-size:13px;margin-top:10px">⚠️ One account can buy only one time. No refund.</div></div>
-<div class="card"><b>Level Up Pass</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;text-align:center">
-<div class="htg-row" style="display:block" onclick="selLv(this,'Level Up Pass 6 - 120')"><img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=400" style="width:100%;height:80px;object-fit:cover;border-radius:10px"><b>level up pass<br>6</b><br><span style="color:#2563eb">LKR 120.00</span></div>
-<div class="htg-row" style="display:block" onclick="selLv(this,'Level Up Pass 10 - 250')"><img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=400" style="width:100%;height:80px;object-fit:cover;border-radius:10px"><b>level up pass<br>10</b><br><span style="color:#2563eb">LKR 250.00</span></div>
-<div class="htg-row" style="display:block" onclick="selLv(this,'Level Up Pass 15 - 250')"><img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=400" style="width:100%;height:80px;object-fit:cover;border-radius:10px"><b>level up pass<br>15</b><br><span style="color:#2563eb">LKR 250.00</span></div>
-<div class="htg-row" style="display:block" onclick="selLv(this,'Level Up Pass 20 - 250')"><img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=400" style="width:100%;height:80px;object-fit:cover;border-radius:10px"><b>level up pass<br>20</b><br><span style="color:#2563eb">LKR 250.00</span></div>
-<div class="htg-row" style="display:block" onclick="selLv(this,'Level Up Pass 25 - 250')"><img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=400" style="width:100%;height:80px;object-fit:cover;border-radius:10px"><b>level up pass<br>25</b><br><span style="color:#2563eb">LKR 250.00</span></div>
-<div class="htg-row" style="display:block" onclick="selLv(this,'Level Up Pass 30 - 370')"><img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=400" style="width:100%;height:80px;object-fit:cover;border-radius:10px"><b>level up pass<br>30</b><br><span style="color:#2563eb">LKR 370.00</span></div>
-</div><div class="htg-row" style="margin-top:14px" onclick="selLv(this,'Level Up TOTAL - 1600')"><div><b>⭐ TOTAL - LVL 6 to 30</b></div><span style="color:#ff6b00">LKR 1600</span></div></div>
-<div class="card" style="background:#fffbe6"><label style="display:flex;gap:10px"><input type="checkbox" id="lvAgree" style="width:20px;height:20px;margin:0"><b>⚠️ Important Caution & No-Refund Notice</b></label><p style="margin-top:8px;font-size:14px">One time per account only. No refund.</p></div>
-<div style="position:fixed;bottom:55px;left:0;right:0;background:#fff;display:flex;justify-content:space-between;padding:10px;border-top:1px solid #ddd;z-index:98"><div><b id="lvSelText">No Product Selected</b><br><b id="lvSelPrice" style="color:red">LKR 0.00</b></div><button onclick="buyLvNow()" style="background:#a855f7;color:#fff;border:0;padding:12px 24px;border-radius:25px;font-weight:bold">Buy Now</button></div><div style="height:70px"></div>
-`;
-}
-
-// ---------- 3. OFFER ----------
-var of=document.getElementById('offer');
-if(of){
-of.innerHTML=`
-<div style="background:#f3e8ff;padding:14px;border-radius:18px;margin:10px;display:flex;gap:12px;align-items:center"><div style="font-size:40px">🔥</div><div><b>Free Fire by Garena</b><br><span style="background:#fff;padding:3px 10px;border-radius:15px;font-size:12px">Official Supply & Safe</span><br><span style="background:#fff;padding:3px 10px;border-radius:15px;font-size:12px">Delivery Under a Minute</span></div></div>
-<div class="card"><b>In-Game Player ID</b><div class="uidrow"><input id="uid_offer" placeholder="Enter Player ID"><button onclick="loginUidOffer()" style="background:#a855f7">Login UID</button></div><div id="playerBox_offer"></div><div style="background:#f3e8ff;padding:10px;border-radius:10px;font-size:13px;margin-top:8px">ℹ️ Notice: Each Player ID is allowed to place 1 order of 1 product only.</div></div>
-<div class="card"><h3>Diamonds Packages - Offer</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
-<div class="htg-row" style="display:block;text-align:center" onclick="selOffer(this,'150 Diamonds Offer - 439.50')"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400" style="width:100%;height:90px;object-fit:cover;border-radius:10px"><b>150 Diamonds</b><br><span class="small">Instant Delivery</span><br><span style="color:#a855f7">LKR 439.50</span></div>
-<div class="htg-row" style="display:block;text-align:center" onclick="selOffer(this,'465 Diamonds Offer - 1282.50')"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400" style="width:100%;height:90px;object-fit:cover;border-radius:10px"><b>465 Diamonds</b><br><span class="small">Instant Delivery</span><br><span style="color:#a855f7">LKR 1282.50</span></div>
-<div class="htg-row" style="display:block;text-align:center" onclick="selOffer(this,'780 Diamonds Offer - 2137.50')"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400" style="width:100%;height:90px;object-fit:cover;border-radius:10px"><b>780 Diamonds</b><br><span class="small">Instant Delivery</span><br><span style="color:#a855f7">LKR 2137.50</span></div>
-<div class="htg-row" style="display:block;text-align:center" onclick="selOffer(this,'1590 Diamonds Offer - 4275')"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400" style="width:100%;height:90px;object-fit:cover;border-radius:10px"><b>1590 Diamonds</b><br><span class="small">Instant Delivery</span><br><span style="color:#a855f7">LKR 4275.00</span></div>
-<div class="htg-row" style="display:block;text-align:center" onclick="selOffer(this,'3270 Diamonds Offer - 8550')"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400" style="width:100%;height:90px;object-fit:cover;border-radius:10px"><b>3270 Diamonds</b><br><span class="small">Instant Delivery</span><br><span style="color:#a855f7">LKR 8550.00</span></div>
-<div class="htg-row" style="display:block;text-align:center" onclick="selOffer(this,'8400 Diamonds Offer - 21375')"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400" style="width:100%;height:90px;object-fit:cover;border-radius:10px"><b>8400 Diamonds</b><br><span class="small">Instant Delivery</span><br><span style="color:#a855f7">LKR 21375.00</span></div>
-</div></div>
-<div style="position:fixed;bottom:55px;left:0;right:0;background:#fff;display:flex;justify-content:space-between;padding:10px;border-top:1px solid #ddd;z-index:98"><div><b id="offerSelText">No Product Selected</b><br><b id="offerSelPrice" style="color:red">LKR 0.00</b></div><button onclick="buyOfferNow()" style="background:#a855f7;color:#fff;border:0;padding:12px 24px;border-radius:25px;font-weight:bold">Buy Now</button></div><div style="height:70px"></div>
-`;
-}
-
-// ---------- 4. PROFILE - LOGIN ----------
-var prof=document.getElementById('profile');
-if(prof && !document.getElementById('loginBox')){
-prof.innerHTML=`
-<div class="card" id="loginBox" style="text-align:center"><h2>👤 Login / Sign Up</h2><p class="small">App Login Maathiri - Number potu Login pannu</p><br><label style="text-align:left;display:block">Phone Number</label><input id="loginPhone" placeholder="07XXXXXXXX" maxlength="10" inputmode="numeric"><label style="text-align:left;display:block">Password</label><input id="loginPass" type="password" placeholder="Password - Eg: 1234"><button class="btn" onclick="doLogin()">Login</button><br><br><p>Account illa na?</p><button class="btn" style="background:#1a2bff" onclick="doSignup()">Create New Account</button><div id="loginMsg"></div></div>
-<div class="card" id="profileInfo" style="display:none;text-align:center"><h2 id="profName">Welcome!</h2><p id="profPhone"></p><p>Points: 0 | Wallet: LKR 0.00</p><p>WhatsApp: 0702989117<br>EzCash: 0766006846<br>Bank BOC: 85758451 - HARRY</p><p>⏰ 7.00 AM - 10.30 PM</p><br><button class="btn" style="background:#ff4444" onclick="doLogout()">Logout</button></div>
-<div class="card"><p>My Orders</p><p>About Us</p><p>FAQ</p><p>Contact: 0702989117</p></div>
-`;
-var saved=localStorage.getItem('abi_user');
-if(saved){ var u=JSON.parse(saved); document.getElementById('loginBox').style.display='none'; document.getElementById('profileInfo').style.display='block'; document.getElementById('profName').innerText='Welcome, '+u.phone; document.getElementById('profPhone').innerText=u.phone; }
-}
-
-// ---------- 5. BANK + EZCASH ----------
-var banks=document.querySelectorAll('.bank-card');
-banks.forEach(function(b){ b.innerHTML='<h3>Bank of Ceylon (BOC)</h3><p>Account Name: <b>HARRY</b></p><p>Branch: BOC</p><div class="acc-row"><b>85758451</b><button class="copybtn" onclick="copyTxt(\'85758451\')">Copy</button></div>'; });
-var ez=document.getElementById('ezBox');
-if(ez && !ez.innerHTML.includes('7.00 AM')){ ez.innerHTML='<b>EzCash Payment</b><p>Send to: <b>0766006846</b> <button class="copybtn" onclick="copyEz()">Copy</button></p><p class="small">⏰ Store Time: 7.00 AM - 10.30 PM</p>'+ez.innerHTML; }
-
-// ---------- 6. BUYBAR HTG ----------
-var bb=document.getElementById('buybar');
-if(bb){ bb.innerHTML='<span><span id="selText">No Product Selected</span> <b id="selPrice">LKR 0.00</b></span><button onclick="buy()" style="background:#a855f7">Buy Now</button>'; }
-
-// ---------- 7. SEL2 FIX - .prod kum work aagum ----------
-window.sel2=function(el,txt){ var all=document.querySelectorAll('.htg-row, .prod'); for(var i=0;i<all.length;i++){all[i].classList.remove('sel');} el.classList.add('sel'); cur=txt; curPrice=parseInt(txt.split('-')[1]); updatePrice(); document.getElementById('buybar').style.display='flex'; };
-
-});
-
-// ---------- FUNCTIONS ----------
-function loginUidFF(){ var uid=document.getElementById('uid_ff2').value.trim(); if(!uid){alert('UID podu da!');return;} document.getElementById('playerBox_ff').innerHTML='<div class="check-loading">⏳ Checking...</div>'; setTimeout(function(){ document.getElementById('playerBox_ff').innerHTML='<div class="playercard"><b>✅ Player Found!</b><br>UID: '+uid+'</div>'; var m=document.getElementById('uid'); if(m) m.value=uid; },800); }
-function loginLv(){ var uid=document.getElementById('uid_lv2').value.trim(); if(!uid){alert('UID podu da!');return;} document.getElementById('playerBox_lv').innerHTML='<div class="check-loading">⏳ Checking...</div>'; setTimeout(function(){ document.getElementById('playerBox_lv').innerHTML='<div class="playercard"><b>✅ Player Found!</b><br>UID: '+uid+'</div>'; var m=document.getElementById('uid'); if(m) m.value=uid; },800); }
-function loginUidOffer(){ var uid=document.getElementById('uid_offer').value.trim(); if(!uid){alert('UID podu da!');return;} document.getElementById('playerBox_offer').innerHTML='<div class="check-loading">⏳ Checking...</div>'; setTimeout(function(){ document.getElementById('playerBox_offer').innerHTML='<div class="playercard"><b>✅ Player Found!</b><br>UID: '+uid+'</div>'; var m=document.getElementById('uid'); if(m) m.value=uid; },800); }
-var lvCur=""; var lvPrice=0;
-function selLv(el,txt){ document.querySelectorAll('#lvpass .htg-row').forEach(function(r){r.classList.remove('sel');}); el.classList.add('sel'); lvCur=txt; lvPrice=parseFloat(txt.split('-')[1]); document.getElementById('lvSelText').innerText=txt.split('-')[0]; document.getElementById('lvSelPrice').innerText='LKR '+lvPrice.toFixed(2); cur=txt; curPrice=lvPrice; }
-function buyLvNow(){ var uid=document.getElementById('uid_lv2').value.trim(); if(!uid){alert('UID podu da!');return;} if(!lvCur){alert('LV Pass select pannu da!');return;} if(!document.getElementById('lvAgree').checked){alert('Caution tick pannu da!');return;} window.open('https://wa.me/94702989117?text='+encodeURIComponent('Hi ABI TOP UP! LV PASS: '+lvCur+' | UID: '+uid+' | LKR '+lvPrice)); }
-var offerCur=""; var offerPrice=0;
-function selOffer(el,txt){ document.querySelectorAll('#offer .htg-row').forEach(function(r){r.classList.remove('sel');}); el.classList.add('sel'); offerCur=txt; offerPrice=parseFloat(txt.split('-')[1]); document.getElementById('offerSelText').innerText=txt.split('-')[0]; document.getElementById('offerSelPrice').innerText='LKR '+offerPrice.toFixed(2); cur=txt; curPrice=offerPrice; }
-function buyOfferNow(){ var uid=document.getElementById('uid_offer').value.trim(); if(!uid){alert('UID podu da!');return;} if(!offerCur){alert('Offer select pannu da!');return;} window.open('https://wa.me/94702989117?text='+encodeURIComponent('Hi ABI TOP UP! OFFER: '+offerCur+' | UID: '+uid+' | LKR '+offerPrice)); }
-function doLogin(){ var ph=document.getElementById('loginPhone').value.trim(); var pw=document.getElementById('loginPass').value.trim(); if(ph.length!==10){alert('Phone 10 digits podu da!');return;} if(!pw){alert('Password podu da!');return;} localStorage.setItem('abi_user',JSON.stringify({phone:ph})); document.getElementById('loginBox').style.display='none'; document.getElementById('profileInfo').style.display='block'; document.getElementById('profName').innerText='Welcome, '+ph; document.getElementById('profPhone').innerText=ph; alert('Login Success da!'); }
-function doSignup(){ var ph=document.getElementById('loginPhone').value.trim(); var pw=document.getElementById('loginPass').value.trim(); if(ph.length!==10){alert('Phone 10 digits podu da!');return;} if(!pw){alert('Password podu da!');return;} localStorage.setItem('abi_user',JSON.stringify({phone:ph})); document.getElementById('loginBox').style.display='none'; document.getElementById('profileInfo').style.display='block'; document.getElementById('profName').innerText='Welcome, '+ph; document.getElementById('profPhone').innerText=ph; window.open('https://wa.me/94702989117?text='+encodeURIComponent('Hi ABI TOP UP! New Account - Phone: '+ph)); alert('Account Created da!'); }
-function doLogout(){localStorage.removeItem('abi_user');document.getElementById('loginBox').style.display='block';document.getElementById('profileInfo').style.display='none';alert('Logout aayiduchu da!');}
-renderOrders();renderRecharge();
-var savedUser=localStorage.getItem('abi_user');if(savedUser){var u=JSON.parse(savedUser);document.getElementById('loginBox').style.display='none';document.getElementById('profileInfo').style.display='block';document.getElementById('profName').innerText='Welcome, '+u.phone;document.getElementById('profPhone').innerText=u.phone;}
-</script><style>
-/* HTG MAATHIRI IMAGE FIX - Photo illa na kooda Card azhaga theriyum */
-.prod, .offer-card { overflow:hidden; }
-.prod img, .offer-card img { display:none !important; }
-.prod::before, .offer-card::before { content:"💎"; font-size:50px; display:block; background:linear-gradient(135deg,#a855f7,#ff6b00); padding:20px 0; border-radius:10px; margin-bottom:8px; }
-/* Membership-ku vera colour */
-.prod:nth-child(1)::before{ content:"🎫"; }
-.prod:nth-child(2)::before{ content:"🎫"; }
-.prod:nth-child(3)::before{ content:"🎫"; }
-#lvpass .htg-row::before { content:"⭐"; font-size:40px; display:block; text-align:center; background:linear-gradient(135deg,#ff6b00,#ffcc00); padding:15px 0; border-radius:10px; margin-bottom:8px; }
-#lvpass .htg-row img { display:none !important; }
-#offer .offer-card::before { content:"🔥 💎"; font-size:40px; }
-</style>
-<script>
-// IMAGE-A HTG MAATHIRI MAATHU - 1,2,3 ELLAM
-window.addEventListener('load', function(){
-  // 1. FF - Diamonds / Membership / VIP - Image-a HTG maathiri Diamond photo-ku maathu
-  var ffImgs = document.querySelectorAll('#ff .prod img');
-  ffImgs.forEach(function(img, i){
-    // HTG maathiri Free Fire Diamond image
-    img.src = 'https://images.unsplash.com/photo-1614294148960-9aa740632a87?w=400';
-    img.style.display = 'block';
-    img.onerror = function(){ this.style.display='none'; };
-  });
-  // 2. LV Pass - Image-a Level Up photo-ku maathu
-  var lvImgs = document.querySelectorAll('#lvpass .htg-row img');
-  lvImgs.forEach(function(img){
-    img.src = 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=400';
-    img.style.display = 'block';
-    img.onerror = function(){ this.style.display='none'; };
-  });
-  // 3. Offer - Image-a Diamond photo-ku maathu
-  var ofImgs = document.querySelectorAll('#offer .offer-card img');
-  ofImgs.forEach(function(img){
-    img.src = 'https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400';
-    img.style.display = 'block';
-    img.onerror = function(){ this.style.display='none'; };
-  });
-  console.log('HTG Image Fix Done - 1,2,3');
-});
-</script></body></html>
+function checkUID(inputId,msgId){var v=document.getElementById(inputId).value.replace(/\D/g,'');document.getElementById(inputId).value=v;var ok=v.length===10;var msg=document.getElementById(msgId);var err=document.getElementById(inputId.replace('uid','err').replace('shop-uid','shop-err').replace('r-uid','r-err').replace('p-uid','p-err'));
+if(msg) msg.style.display=ok?'block':'none';if(err) err.style.display=(v.length>0 && !ok)?'block':'none';return ok;}
+function show(p){document.querySelectorAll('.page').forEach(function(d){d.classList.remove('active')});document.getElementById('p-'+p).classList.add('active');document.querySelectorAll('.bottom div').forEach(function(d){d.classList.remove('active')});var b=document.querySelector('[data-nav="'+p+'"]');if(b)b.classList.add('active');window.scrollTo(0,0);if(p==='history')loadHist();if(p==='recharge')loadRechargeHist();if(p==='profile')loadProfile();}
+function goRecharge(cat,name){show('recharge');var mode=MODES[cat];document.getElementById('r-mode').value=mode;var sel=document.getElementById('r-prod');for(var i=0;i<sel.options.length;i++){if(sel.options[i].text.indexOf(name)>-1){sel.selectedIndex=i;break;}}var uid=localStorage.getItem('abi_uid')||'';if(uid) document.getElementById('r-uid').value=uid;updateTotal();}
+function selPay(el,m){payMethod=m;document.querySelectorAll('#payBox div').forEach(function(d){d.classList.remove('sel')});el.classList.add('sel');}
+function updateTotal(){var v=document.getElementById('r-prod').value;var p=v?v.split('|')[2]:0;document.getElementById('r-total').innerText='LKR '+p;}
+function buildProd(){var sel=document.getElementById('r-prod');var all=[];['ff','lv','offer','sg'].forEach(function(c){DATA[c].forEach(function(x){all.push(MODES[c]+'|'+x.n+'|'+x.p)})});sel.innerHTML=all.map(function(s){var a=s.split('|');return '<option value="'+s+'">'+a[1]+' - LKR '+a[2]+' ('+a[0]+')</option>'}).join('');}
+document.getElementById('r-prod').addEventListener('change',updateTotal);
+document.getElementById('r-mode').addEventListener('change',function(){var m=this.value;var sel=document.getElementById('r-prod');for(var i=0;i<sel.options.length;i++){if(sel.options[i].value.indexOf(m+'|')===0){sel.selectedIndex=i;break;}}updateTotal();});
+function getOrderData(){var uid=document.getElementById('r-uid').value;var v=document.getElementById('r-prod').value.split('|');return {uid:uid,mode:v[0],name:v[1],price:v[2],pay:payMethod};}
+function doRecharge(){if(!checkUID('r-uid','r-msg')){alert('UID 10 Numbers-a podu da!');return;}var o=getOrderData();o.date=new Date().toLocaleString();var h=JSON.parse(localStorage.getItem('abi_hist')||'[]');h.unshift(o);localStorage.setItem('abi_hist',JSON.stringify(h));localStorage.setItem('abi_uid',o.uid);alert('✅ Order Success!\nUID: '+o.uid+'\nOrder: '+o.name+'\nMode: '+o.mode+'\nPrice: LKR '+o.price);show('history');}
+function sendWhatsApp(){if(!checkUID('r-uid','r-msg')){alert('UID 10 Numbers-a podu da!');return;}var o=getOrderData();var msg='Hi ABI TOP UP! Order Panna Venum%0A%0AUID - '+o.uid+'%0AOrder - '+o.name+'%0AMode - '+o.mode+'%0APrice - LKR '+o.price+'%0APayment - '+o.pay;window.open('https://wa.me/'+WA_NUMBER+'?text='+msg,'_blank');doRecharge();}
+function openWhatsApp(msg){window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg),'_blank');}
+function loadHist(){var h=JSON.parse(localStorage.getItem('abi_hist')||'[]');if(!h.length){document.getElementById('histList').innerHTML='<p style="color:#aaa">Innum Top Up illa da!</p>';return;}document.getElementById('histList').innerHTML=h.map(function(o){return '<div class="item"><div><b>'+o.name+'</b><br><span style="color:#aaa;font-size:12px">UID: '+o.uid+' • '+o.mode+' • '+o.date+'</span></div><div><b style="color:#ffcc00">LKR '+o.price+'</b><br><span style="color:#4ade80;font-size:12px">✅ Success</span></div></div>'}).join('');}
+function loadRechargeHist(){var h=JSON.parse(localStorage.getItem('abi_hist')||'[]');document.getElementById('rechargeHist').innerHTML=h.slice(0,5).map(function(o){return '<div class="item"><div><b>'+o.name+'</b><br><span style="color:#aaa;font-size:12px">'+o.date+'</span></div><b style="color:#ffcc00">LKR '+o.price+'</b></div>'}).join('')||'<p style="color:#aaa">Innum illa</p>';}
+function clearHist(){localStorage.removeItem('abi_hist');loadHist();loadRechargeHist();}
+function doLogin(){if(!checkUID('p-uid','p-msg')){alert('UID 10 Numbers-a podu da!');return;}var name=document.getElementById('p-name').value||'ABI USER';var uid=document.getElementById('p-uid').value;localStorage.setItem('abi_uid',uid);localStorage.setItem('abi_name',name);localStorage.setItem('abi_id','SL-'+uid.slice(-4));alert('✅ Login Success! Vanakkam '+name+'!');loadProfile();}
+function doLogout(){localStorage.removeItem('abi_uid');localStorage.removeItem('abi_name');localStorage.removeItem('abi_id');loadProfile();}
+function loadProfile(){var uid=localStorage.getItem('abi_uid');var name=localStorage.getItem('abi_name');if(uid){document.getElementById('loginBox').style.display='none';document.getElementById('profileBox').style.display='block';document.getElementById('prof-name').innerText=name+' 👋';document.getElementById('prof-uid').innerText=uid;document.getElementById('prof-id').innerText=localStorage.getItem('abi_id');document.getElementById('r-uid').value=uid;var h=JSON.parse(localStorage.getItem('abi_hist')||'[]');var spent=0;h.forEach(function(o){spent+=parseInt(o.price)});document.getElementById('prof-orders').innerText=h.length;document.getElementById('prof-spent').innerText='LKR '+spent;}else{document.getElementById('loginBox').style.display='block';document.getElementById('profileBox').style.display='none';}}
+wish();renderHome();buildProd();updateTotal();openCat('ff',null);loadProfile();loadHist();
+</script>
+</body></html>
